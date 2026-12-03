@@ -43,3 +43,14 @@ class CancelledError(GatewayError):
 
     def __init__(self, message: str, *, code: str = "cancelled") -> None:
         super().__init__(message, code=code)
+
+
+class PromptError(InvalidRequestError):
+    """Raised when a prompt recipe cannot be turned into a prompt.
+
+    Codes in use: ``prompt_component_not_found``, ``prompt_variable_missing`` and
+    ``prompt_variable_unused``.
+    """
+
+    def __init__(self, message: str, *, code: str = "prompt_invalid") -> None:
+        super().__init__(message, code=code)
