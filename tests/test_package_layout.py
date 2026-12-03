@@ -21,6 +21,7 @@ HEXAGONAL_PACKAGES = (
     "model_gateway.adapters.outbound",
     "model_gateway.adapters.outbound.config",
     "model_gateway.adapters.outbound.openai",
+    "model_gateway.adapters.outbound.prompts",
 )
 
 
