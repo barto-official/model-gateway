@@ -143,7 +143,6 @@ nav:
   - Guides:
       - Getting started: guides/quickstart.md
       - Configuration: guides/configuration.md
-      - Composable prompts: guides/prompts.md
       - Validate a file: guides/validate-a-file.md
   - Commands:
       - Validate: commands/validate.md

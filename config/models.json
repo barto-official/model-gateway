@@ -1,7 +1,76 @@
 {
   "schema_version": 2,
-  "refreshed_at": "2026-12-04T10:21:38Z",
+  "refreshed_at": "2026-12-04T14:25:53.090618Z",
   "models": [
+    {
+      "id": "gpt-5.2",
+      "provider": "openai",
+      "upstream_model": "gpt-5.2",
+      "display_name": "GPT-5.2",
+      "description": "Reliable GPT generation for broad coding, writing, and tool-assisted product work",
+      "family": "gpt",
+      "knowledge_cutoff": "2025-08-31",
+      "release_date": "2025-12-11",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 400000,
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 1.75,
+        "output": 14.0,
+        "cached_input": 0.175
+      }
+    },
+    {
+      "id": "gpt-5.2-pro",
+      "provider": "openai",
+      "upstream_model": "gpt-5.2-pro",
+      "display_name": "GPT-5.2 Pro",
+      "description": "Higher-accuracy GPT-5.2 variant for tougher reasoning and review workflows",
+      "family": "gpt-pro",
+      "knowledge_cutoff": "2025-08-31",
+      "release_date": "2025-12-11",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 400000,
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 21.0,
+        "output": 168.0
+      }
+    },
     {
       "id": "gpt-5.4",
       "provider": "openai",
@@ -73,6 +142,40 @@
       }
     },
     {
+      "id": "gpt-5.4-pro",
+      "provider": "openai",
+      "upstream_model": "gpt-5.4-pro",
+      "display_name": "GPT-5.4 Pro",
+      "description": "More exact GPT-5.4 tier for demanding professional reasoning and agent tasks",
+      "family": "gpt-pro",
+      "knowledge_cutoff": "2025-08-31",
+      "release_date": "2026-03-05",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": false,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 30.0,
+        "output": 180.0
+      }
+    },
+    {
       "id": "gpt-5.5",
       "provider": "openai",
       "upstream_model": "gpt-5.5",
@@ -108,6 +211,460 @@
       }
     },
     {
+      "id": "gpt-5.5-pro",
+      "provider": "openai",
+      "upstream_model": "gpt-5.5-pro",
+      "display_name": "GPT-5.5 Pro",
+      "description": "Highest-accuracy GPT-5.5 tier for slower, precision-heavy reasoning and coding",
+      "family": "gpt-pro",
+      "knowledge_cutoff": "2025-12-01",
+      "release_date": "2026-04-23",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": false,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 30.0,
+        "output": 180.0
+      }
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "provider": "openai",
+      "upstream_model": "gpt-5.6-luna",
+      "display_name": "GPT-5.6 Luna",
+      "description": "Cost-efficient GPT-5.6 model for fast, high-volume workloads",
+      "family": "gpt-luna",
+      "knowledge_cutoff": "2026-02-16",
+      "release_date": "2026-07-09",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 0.2,
+        "output": 1.2,
+        "cached_input": 0.02
+      }
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "provider": "openai",
+      "upstream_model": "gpt-5.6-sol",
+      "display_name": "GPT-5.6 Sol",
+      "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-02-16",
+      "release_date": "2026-07-09",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 5.0,
+        "output": 30.0,
+        "cached_input": 0.5
+      }
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "provider": "openai",
+      "upstream_model": "gpt-5.6-terra",
+      "display_name": "GPT-5.6 Terra",
+      "description": "Balanced GPT-5.6 model for capable, cost-efficient everyday work",
+      "family": "gpt-terra",
+      "knowledge_cutoff": "2026-02-16",
+      "release_date": "2026-07-09",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 12.0,
+        "cached_input": 0.2
+      }
+    },
+    {
+      "id": "gpt-6-astra",
+      "provider": "openai",
+      "upstream_model": "gpt-6-astra",
+      "display_name": "GPT-6 Astra",
+      "description": "GPT-6 Astra is OpenAI's most capable model for complex reasoning, coding, computer use, research, and document creation.",
+      "family": "gpt-astra",
+      "knowledge_cutoff": "2026-04-30",
+      "release_date": "2026-09-04",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 10.0,
+        "output": 50.0,
+        "cached_input": 1.0
+      }
+    },
+    {
+      "id": "gpt-6-astra-healthcare",
+      "provider": "openai",
+      "upstream_model": "gpt-6-astra-healthcare",
+      "display_name": "GPT-6 Astra Healthcare",
+      "description": "GPT-6 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+      "family": "gpt-astra",
+      "knowledge_cutoff": "2026-04-30",
+      "release_date": "2026-11-24",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": false,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 10.0,
+        "output": 50.0,
+        "cached_input": 1.0
+      }
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "upstream_model": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "description": "OpenAI's most efficient model for focused, high-volume tasks",
+      "family": "gpt-luna",
+      "knowledge_cutoff": "2026-05-18",
+      "release_date": "2026-09-22",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cached_input": 0.01
+      }
+    },
+    {
+      "id": "gpt-6-sol",
+      "provider": "openai",
+      "upstream_model": "gpt-6-sol",
+      "display_name": "GPT-6 Sol",
+      "description": "OpenAI model for complex coding and agentic workflows",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-04-20",
+      "release_date": "2026-09-22",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.2
+      }
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "provider": "openai",
+      "upstream_model": "gpt-6.1-sol",
+      "display_name": "GPT-6.1 Sol",
+      "description": "Near-Astra performance for complex coding, computer use, and professional work at a lower cost.",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-04-30",
+      "release_date": "2026-09-29",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.1
+      }
+    },
+    {
+      "id": "gpt-6.1-sol-healthcare",
+      "provider": "openai",
+      "upstream_model": "gpt-6.1-sol-healthcare",
+      "display_name": "GPT-6.1 Sol Healthcare",
+      "description": "GPT-6.1 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-04-30",
+      "release_date": "2026-11-24",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": false,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.1
+      }
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "upstream_model": "gpt-6.1-terra",
+      "display_name": "GPT-6.1 Terra",
+      "description": "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
+      "family": "gpt-terra",
+      "knowledge_cutoff": "2026-06-01",
+      "release_date": "2026-10-26",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.05
+      }
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "provider": "openai",
+      "upstream_model": "gpt-6.2-astra",
+      "display_name": "GPT-6.2 Astra",
+      "description": "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents.",
+      "family": "gpt-astra",
+      "knowledge_cutoff": "2026-05-18",
+      "release_date": "2026-11-17",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "cached_input": 0.4
+      }
+    },
+    {
+      "id": "gpt-6.2-astra-healthcare",
+      "provider": "openai",
+      "upstream_model": "gpt-6.2-astra-healthcare",
+      "display_name": "GPT-6.2 Astra Healthcare",
+      "description": "GPT-6.2 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+      "family": "gpt-astra",
+      "knowledge_cutoff": "2026-05-18",
+      "release_date": "2026-11-24",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": false,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "cached_input": 0.4
+      }
+    },
+    {
       "id": "gpt-6.2-sol",
       "provider": "openai",
       "upstream_model": "gpt-6.2-sol",
@@ -129,6 +686,41 @@
         "audio_output": false,
         "embeddings": false,
         "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.1
+      }
+    },
+    {
+      "id": "gpt-6.2-sol-healthcare",
+      "provider": "openai",
+      "upstream_model": "gpt-6.2-sol-healthcare",
+      "display_name": "GPT-6.2 Sol Healthcare",
+      "description": "GPT-6.2 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-06-01",
+      "release_date": "2026-11-24",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": false,
         "realtime": false
       },
       "limits": {

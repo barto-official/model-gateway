@@ -79,7 +79,16 @@ uv run uvicorn model_gateway.bootstrap:create_app --factory --reload
 - `POST /v1/generations` — text generation (`provider`, `model` registry id, `input` messages)
 - `GET /v1/models` — list the model catalog (capabilities, limits, pricing)
 - `GET /v1/models/{provider}/{id}` — one catalog model
+- `POST /v1/registry/refresh` — rebuild the catalog from OpenAI, LiteLLM and models.dev, save it,
+  and serve it immediately (needs the OpenAI API key; no authentication yet)
 - Model catalog: `config/models.json` (override with `MODEL_GATEWAY_REGISTRY__PATH`)
+
+The refresh keeps OpenAI text models that the API key can use, that both
+[LiteLLM](https://github.com/BerriAI/litellm) and [models.dev](https://models.dev) describe, and
+that neither marks as deprecated. See
+[ADR 0002](docs/architecture/adr/0002-model-catalog-from-litellm-and-models-dev.md) for which
+source each field comes from. With several server workers, a refresh updates only the worker that
+handled it until the others restart.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full quality gate and docs workflow.
 
