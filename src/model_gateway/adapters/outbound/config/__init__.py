@@ -10,6 +10,7 @@ from model_gateway.adapters.outbound.config.settings import (
     HttpSettings,
     LogLevel,
     OpenAISettings,
+    PromptsSettings,
     RegistrySettings,
 )
 
@@ -18,6 +19,7 @@ __all__ = [
     "HttpSettings",
     "LogLevel",
     "OpenAISettings",
+    "PromptsSettings",
     "RegistryLoadError",
     "RegistrySettings",
     "load_model_registry",
