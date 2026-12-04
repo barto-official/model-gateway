@@ -1,14 +1,14 @@
 # ADR 0002: Build the Model Catalog from LiteLLM and models.dev
 
-| Metadata          | Value                                                         |
-| ----------------- | ------------------------------------------------------------- |
-| **Date**          | 2026-12-04                                                    |
-| **Author**        | @barto-official                                               |
-| **Status**        | `Implemented`                                                 |
-| **Tags**          | registry, catalog, providers                                  |
-| **Related**       | PR #14 (model endpoints), PR #15 (catalog sources)            |
-| **Supersedes**    | N/A                                                           |
-| **Superseded by** | N/A                                                           |
+| Metadata          | Value                                              |
+| ----------------- | -------------------------------------------------- |
+| **Date**          | 2026-12-04                                         |
+| **Author**        | @barto-official                                    |
+| **Status**        | `Implemented`                                      |
+| **Tags**          | registry, catalog, providers                       |
+| **Related**       | PR #14 (model endpoints), PR #15 (catalog sources) |
+| **Supersedes**    | N/A                                                |
+| **Superseded by** | N/A                                                |
 
 ## 1) Context & Problem Statement
 
@@ -48,14 +48,14 @@ source order, written as a table in `application/catalog/field_policy.py`.
   `model_not_found`.
 - **Field sources** (first source that reports a value wins; otherwise the default):
 
-| Field group | Order | Default | Why |
-| --- | --- | --- | --- |
-| Name, description, family, knowledge cutoff, release date | models.dev | id / empty | Only models.dev has them |
-| Context window | models.dev, then LiteLLM input limit | empty | models.dev reports context, input and output separately |
-| Input and output limits | models.dev, then LiteLLM | empty | Same |
-| Streaming, system instructions, batch | LiteLLM | true / true / false | Only LiteLLM reports them |
-| Tools, structured output, vision, reasoning, audio | LiteLLM, then models.dev | false | LiteLLM has finer flags and separates "no" from "unknown" |
-| Prices (input, output, cached input) | models.dev as a set, else LiteLLM | none | Never mix sources within one price set |
+| Field group                                               | Order                                | Default             | Why                                                       |
+| --------------------------------------------------------- | ------------------------------------ | ------------------- | --------------------------------------------------------- |
+| Name, description, family, knowledge cutoff, release date | models.dev                           | id / empty          | Only models.dev has them                                  |
+| Context window                                            | models.dev, then LiteLLM input limit | empty               | models.dev reports context, input and output separately   |
+| Input and output limits                                   | models.dev, then LiteLLM             | empty               | Same                                                      |
+| Streaming, system instructions, batch                     | LiteLLM                              | true / true / false | Only LiteLLM reports them                                 |
+| Tools, structured output, vision, reasoning, audio        | LiteLLM, then models.dev             | false               | LiteLLM has finer flags and separates "no" from "unknown" |
+| Prices (input, output, cached input)                      | models.dev as a set, else LiteLLM    | none                | Never mix sources within one price set                    |
 
 - Sources are trusted: disagreements are not reported or stored.
 - `id` and `upstream_model` are both the provider's model id.
