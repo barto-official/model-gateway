@@ -20,11 +20,13 @@ from model_gateway.application.registry import (
     RegistryValidationError,
     validate_registry_policy,
 )
+from model_gateway.application.runtime import GatewayRuntime
 from model_gateway.application.registry_holder import RegistryHolder
 from model_gateway.application.registry_store import RegistryStore
 
 __all__ = [
     "ALLOWED_REGISTRY_PROVIDERS",
+    "GatewayRuntime",
     "GenerateTextUseCase",
     "GenerateViaRegistryUseCase",
     "InferenceBackendRegistry",
