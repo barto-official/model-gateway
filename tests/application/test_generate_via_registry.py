@@ -19,6 +19,7 @@ from model_gateway.application.registry import (
     RegistryModelEntry,
     RegistryProvider,
 )
+from model_gateway.application.registry_holder import RegistryHolder
 from model_gateway.bootstrap import build_inference_backend_registry
 from model_gateway.domain.errors import InvalidRequestError
 from model_gateway.domain.generation import InputMessage
@@ -35,7 +36,7 @@ def _use_case_with_fake(
     catalog = catalog if catalog is not None else load_model_registry(FIXTURE_REGISTRY)
     fake = FakeInferenceBackend(name="openai")
     backends = InferenceBackendRegistry({RegistryProvider.OPENAI.value: fake})
-    return GenerateViaRegistryUseCase(catalog, backends), fake
+    return GenerateViaRegistryUseCase(RegistryHolder(catalog), backends), fake
 
 
 def test_execute_uses_upstream_model_from_catalog() -> None:
@@ -95,7 +96,7 @@ def test_unknown_model_not_invoked() -> None:
 def test_missing_backend_configuration() -> None:
     """Calls fail when the provider has no wired backend."""
     catalog = load_model_registry(FIXTURE_REGISTRY)
-    use_case = GenerateViaRegistryUseCase(catalog, InferenceBackendRegistry())
+    use_case = GenerateViaRegistryUseCase(RegistryHolder(catalog), InferenceBackendRegistry())
 
     call = TextGenerationCall(provider="openai", model_id="fixture-model", input=HELLO)
     with pytest.raises(InvalidRequestError, match="not configured") as caught:

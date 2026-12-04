@@ -8,7 +8,7 @@ from model_gateway.application.model_resolution import (
     TextGenerationCall,
     prepare_text_generation,
 )
-from model_gateway.application.registry import ModelRegistry
+from model_gateway.application.registry_holder import RegistryHolder
 from model_gateway.domain.generation import GenerationResponse
 
 
@@ -17,16 +17,16 @@ class GenerateViaRegistryUseCase:
 
     def __init__(
         self,
-        registry: ModelRegistry,
+        registry_holder: RegistryHolder,
         backends: InferenceBackendRegistry,
     ) -> None:
         """Initialize the use case.
 
         Args:
-            registry: Loaded model catalog.
+            registry_holder: Holder of the current model catalog, read on every call.
             backends: Provider slug to inference backend mapping.
         """
-        self._registry = registry
+        self._registry_holder = registry_holder
         self._backends = backends
 
     async def execute(self, call: TextGenerationCall) -> GenerationResponse:
@@ -38,7 +38,7 @@ class GenerateViaRegistryUseCase:
         Returns:
             The provider outcome mapped to domain response fields.
         """
-        prepared = prepare_text_generation(self._registry, call)
+        prepared = prepare_text_generation(self._registry_holder.current, call)
         backend = self._backends.get(call.provider)
         use_case = GenerateTextUseCase(backend)
         return await use_case.execute(prepared.request)

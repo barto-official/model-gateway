@@ -20,6 +20,7 @@ from model_gateway.application.registry import (
     RegistryValidationError,
     validate_registry_policy,
 )
+from model_gateway.application.registry_holder import RegistryHolder
 from model_gateway.application.registry_store import RegistryStore
 
 __all__ = [
@@ -34,6 +35,7 @@ __all__ = [
     "ModelRegistryDocument",
     "PreparedGeneration",
     "RegistryModelEntry",
+    "RegistryHolder",
     "RegistryProvider",
     "RegistryStore",
     "RegistryValidationError",
