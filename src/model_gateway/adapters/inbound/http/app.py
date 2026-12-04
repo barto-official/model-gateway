@@ -14,17 +14,17 @@ from model_gateway.adapters.inbound.http.problems import (
     pydantic_validation_error_handler,
     request_validation_error_handler,
 )
-from model_gateway.adapters.inbound.http.routes import generations, models
+from model_gateway.adapters.inbound.http.routes import generations, models, registry
 from model_gateway.application.runtime import GatewayRuntime
 from model_gateway.domain.errors import GatewayError
 
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncGenerator[None]:
-    """Attach startup state and release provider clients on shutdown."""
+    """Attach startup state and release provider and HTTP clients on shutdown."""
     yield
     runtime: GatewayRuntime = app.state.runtime
-    await runtime.inference_backends.aclose_all()
+    await runtime.aclose()
 
 
 def create_http_app(runtime: GatewayRuntime, *, environment: str) -> FastAPI:
@@ -50,6 +50,7 @@ def create_http_app(runtime: GatewayRuntime, *, environment: str) -> FastAPI:
 
     app.include_router(generations.router)
     app.include_router(models.router)
+    app.include_router(registry.router)
 
     @app.get("/")
     async def root() -> dict[str, str]:

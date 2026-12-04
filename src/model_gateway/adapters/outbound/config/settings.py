@@ -8,6 +8,8 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from model_gateway.adapters.outbound.catalog import LITELLM_URL, MODELS_DEV_URL
+
 
 class LogLevel(StrEnum):
     """Supported application log levels."""
@@ -29,11 +31,14 @@ class HttpSettings(BaseModel):
 
 
 class RegistrySettings(BaseModel):
-    """Model registry file location."""
+    """Model catalog file and the public sources a refresh reads."""
 
     model_config = ConfigDict(extra="forbid")
 
     path: Path = Path("config/models.json")
+    litellm_url: str = LITELLM_URL
+    models_dev_url: str = MODELS_DEV_URL
+    source_timeout_seconds: float = Field(default=30.0, gt=0)
 
 
 class PromptsSettings(BaseModel):
