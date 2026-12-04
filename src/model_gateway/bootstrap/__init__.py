@@ -6,16 +6,13 @@ from typing import TYPE_CHECKING
 
 from model_gateway.adapters.inbound.http.app import create_http_app
 from model_gateway.adapters.outbound.config import GatewaySettings, load_settings
-
+from model_gateway.adapters.outbound.prompts import load_prompt_catalog
 from model_gateway.application.backend_registry import InferenceBackendRegistry
-from model_gateway.application.registry import ModelRegistry, RegistryProvider
+from model_gateway.application.prompt_builder import PromptBuilder
+from model_gateway.application.registry import ModelRegistry
 from model_gateway.application.runtime import GatewayRuntime
 from model_gateway.bootstrap.inference import build_inference_backend_registry
 from model_gateway.bootstrap.wiring import build_gateway_runtime
-from model_gateway.adapters.outbound.openai import create_openai_backend
-from model_gateway.adapters.outbound.prompts import load_prompt_catalog
-from model_gateway.application.prompt_builder import PromptBuilder
-
 
 if TYPE_CHECKING:
     from fastapi import FastAPI

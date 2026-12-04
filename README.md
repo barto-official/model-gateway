@@ -77,7 +77,7 @@ uv run uvicorn model_gateway.bootstrap:create_app --factory --reload
 
 - `GET /health` — liveness
 - `POST /v1/generations` — text generation (`provider`, `model` registry id, `input` messages)
-- Model catalog: `config/models.yaml` (override with `MODEL_GATEWAY_REGISTRY__PATH`)
+- Model catalog: `config/models.json` (override with `MODEL_GATEWAY_REGISTRY__PATH`)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full quality gate and docs workflow.
 
