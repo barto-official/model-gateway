@@ -1,0 +1,277 @@
+{
+  "sample_spec": {
+    "litellm_provider": "one of https://docs.litellm.ai/docs/providers",
+    "mode": "one of: chat, embedding, completion, image_generation, ...",
+    "max_input_tokens": "max input tokens, if the provider specifies it"
+  },
+  "gpt-5.4-mini": {
+    "cache_read_input_token_cost": 7.5e-08,
+    "cache_read_input_token_cost_batches": 3.75e-08,
+    "input_cost_per_token": 7.5e-07,
+    "input_cost_per_token_batches": 3.75e-07,
+    "litellm_provider": "openai",
+    "max_input_tokens": 272000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 4.5e-06,
+    "output_cost_per_token_batches": 2.25e-06,
+    "reasoning_contexts": [
+      "auto",
+      "current_turn",
+      "all_turns"
+    ],
+    "reasoning_modes": [
+      "standard"
+    ],
+    "regional_processing_uplift_multiplier_eu": 1.1,
+    "regional_processing_uplift_multiplier_us": 1.1,
+    "supported_endpoints": [
+      "/v1/chat/completions",
+      "/v1/batch",
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
+    "supports_function_calling": true,
+    "supports_native_streaming": true,
+    "supports_parallel_function_calling": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_system_messages": true,
+    "supports_tool_choice": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_web_search": true,
+    "supports_none_reasoning_effort": true,
+    "default_reasoning_effort": "none",
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "supports_xhigh_reasoning_effort": true,
+    "supports_minimal_reasoning_effort": false
+  },
+  "gpt-5-pro": {
+    "deprecation_date": "2026-12-11",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+    "successor_model": "gpt-6.2-sol",
+    "input_cost_per_token": 1.5e-05,
+    "input_cost_per_token_batches": 7.5e-06,
+    "litellm_provider": "openai",
+    "max_input_tokens": 400000,
+    "max_output_tokens": 272000,
+    "mode": "responses",
+    "output_cost_per_token": 0.00012,
+    "output_cost_per_token_batches": 6e-05,
+    "reasoning_contexts": [
+      "auto",
+      "current_turn"
+    ],
+    "reasoning_effort_levels": [
+      "high"
+    ],
+    "reasoning_modes": [
+      "pro"
+    ],
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "supported_endpoints": [
+      "/v1/batch",
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
+    "supports_function_calling": true,
+    "supports_native_streaming": false,
+    "supports_parallel_function_calling": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_system_messages": true,
+    "supports_tool_choice": true,
+    "supports_vision": true,
+    "supports_web_search": true,
+    "supports_none_reasoning_effort": false,
+    "supports_xhigh_reasoning_effort": false,
+    "supports_low_reasoning_effort": false,
+    "supports_minimal_reasoning_effort": false
+  },
+  "gpt-4o": {
+    "cache_read_input_token_cost": 1.25e-06,
+    "deprecation_date": "2027-01-14",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+    "successor_model": "gpt-6-luna",
+    "input_cost_per_token": 2.5e-06,
+    "input_cost_per_token_batches": 1.25e-06,
+    "litellm_provider": "openai",
+    "max_input_tokens": 128000,
+    "max_output_tokens": 16384,
+    "mode": "chat",
+    "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "supports_function_calling": true,
+    "supports_parallel_function_calling": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_response_schema": true,
+    "supports_system_messages": true,
+    "supports_tool_choice": true,
+    "supports_vision": true
+  },
+  "gpt-5.3-codex": {
+    "cache_read_input_token_cost": 1.75e-07,
+    "input_cost_per_token": 1.75e-06,
+    "litellm_provider": "openai",
+    "max_input_tokens": 272000,
+    "max_output_tokens": 128000,
+    "mode": "responses",
+    "output_cost_per_token": 1.4e-05,
+    "reasoning_contexts": [
+      "auto",
+      "current_turn"
+    ],
+    "reasoning_modes": [
+      "standard"
+    ],
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "supported_endpoints": [
+      "/v1/responses"
+    ],
+    "supported_modalities": [
+      "text",
+      "image"
+    ],
+    "supported_output_modalities": [
+      "text"
+    ],
+    "supports_function_calling": true,
+    "supports_native_streaming": true,
+    "supports_parallel_function_calling": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_system_messages": false,
+    "supports_tool_choice": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_web_search": true,
+    "supports_none_reasoning_effort": true,
+    "supports_xhigh_reasoning_effort": true,
+    "supports_minimal_reasoning_effort": false,
+    "deprecation_date": "2027-04-01",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+    "successor_model": "gpt-6.2-sol"
+  },
+  "text-embedding-3-small": {
+    "input_cost_per_token": 2e-08,
+    "input_cost_per_token_batches": 1e-08,
+    "litellm_provider": "openai",
+    "max_input_tokens": 8191,
+    "mode": "embedding",
+    "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
+    "output_vector_size": 1536,
+    "source": "https://developers.openai.com/api/docs/pricing"
+  },
+  "gpt-image-1.5": {
+    "cache_read_input_image_token_cost": 2e-06,
+    "cache_read_input_image_token_cost_batches": 1e-06,
+    "cache_read_input_token_cost": 1.25e-06,
+    "cache_read_input_token_cost_batches": 6.3e-07,
+    "deprecation_date": "2026-12-01",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+    "successor_model": "gpt-image-2.6-sunburst",
+    "input_cost_per_token": 5e-06,
+    "litellm_provider": "openai",
+    "mode": "image_generation",
+    "output_cost_per_token": 1e-05,
+    "input_cost_per_image_token": 8e-06,
+    "input_cost_per_image_token_batches": 4e-06,
+    "input_cost_per_token_batches": 2.5e-06,
+    "output_cost_per_image_token": 3.2e-05,
+    "output_cost_per_image_token_batches": 1.6e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "supported_endpoints": [
+      "/v1/images/generations"
+    ],
+    "supports_vision": true,
+    "supports_pdf_input": true
+  },
+  "low/1024-x-1024/gpt-image-1.5": {
+    "deprecation_date": "2026-12-01",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+    "successor_model": "gpt-image-2.6-sunburst",
+    "input_cost_per_image": 0.009,
+    "litellm_provider": "openai",
+    "mode": "image_generation",
+    "supported_endpoints": [
+      "/v1/images/generations",
+      "/v1/images/edits"
+    ],
+    "supports_vision": true,
+    "supports_pdf_input": true
+  },
+  "azure/gpt-4o": {
+    "deprecation_date": "2027-04-14",
+    "deprecation_source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+    "successor_model": "azure/gpt-5.1",
+    "cache_read_input_token_cost": 1.25e-06,
+    "input_cost_per_token": 2.5e-06,
+    "input_cost_per_token_batches": 1.25e-06,
+    "litellm_provider": "azure",
+    "max_input_tokens": 128000,
+    "max_output_tokens": 16384,
+    "mode": "chat",
+    "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "source": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
+    "supports_function_calling": true,
+    "supports_parallel_function_calling": true,
+    "supports_prompt_caching": true,
+    "supports_response_schema": true,
+    "supports_tool_choice": true,
+    "supports_vision": true
+  },
+  "claude-sonnet-4-5": {
+    "cache_creation_input_token_cost": 3.75e-06,
+    "cache_creation_input_token_cost_above_1hr": 6e-06,
+    "cache_read_input_token_cost": 3e-07,
+    "input_cost_per_token": 3e-06,
+    "cache_creation_input_token_cost_batches": 1.875e-06,
+    "cache_read_input_token_cost_batches": 1.5e-07,
+    "deprecation_date": "2026-11-30",
+    "deprecation_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "successor_model": "claude-sonnet-5-5",
+    "input_cost_per_token_batches": 1.5e-06,
+    "litellm_provider": "anthropic",
+    "max_input_tokens": 200000,
+    "max_output_tokens": 64000,
+    "mode": "chat",
+    "output_cost_per_token": 1.5e-05,
+    "output_cost_per_token_batches": 7.5e-06,
+    "supports_assistant_prefill": true,
+    "supports_computer_use": true,
+    "supports_function_calling": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_native_structured_output": true,
+    "supports_tool_choice": true,
+    "supports_vision": true,
+    "prompt_cache_min_tokens": 1024,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+  }
+}

@@ -54,6 +54,40 @@ class OpenAIInferenceBackend:
             await self._client.close()
 
 
+def create_openai_client(
+    settings: OpenAISettings,
+    *,
+    http_client: httpx2.AsyncClient | None = None,
+) -> AsyncOpenAI:
+    """Build the async OpenAI SDK client used by every OpenAI adapter.
+
+    SDK retries are off; retry policy belongs to the gateway, not to each adapter.
+
+    Args:
+        settings: OpenAI connection and credential settings.
+        http_client: Optional HTTP client for tests or custom transports.
+
+    Returns:
+        A configured client.
+
+    Raises:
+        InvalidRequestError: With code ``provider_not_configured`` when no API key is set.
+    """
+    if settings.api_key is None:
+        msg = "OpenAI API key is not configured."
+        raise InvalidRequestError(msg, code="provider_not_configured")
+
+    return AsyncOpenAI(
+        api_key=settings.api_key.get_secret_value(),
+        timeout=settings.timeout_seconds,
+        max_retries=0,
+        base_url=settings.base_url,
+        organization=settings.organization,
+        project=settings.project,
+        http_client=http_client,
+    )
+
+
 def create_openai_backend(
     settings: OpenAISettings,
     *,
@@ -67,22 +101,7 @@ def create_openai_backend(
 
     Returns:
         A backend ready to satisfy :class:`~model_gateway.domain.ports.InferenceBackend`.
-
-    Raises:
-        InvalidRequestError: When no API key is configured.
     """
-    if settings.api_key is None:
-        msg = "OpenAI API key is not configured."
-        raise InvalidRequestError(msg, code="provider_not_configured")
-
-    client = AsyncOpenAI(
-        api_key=settings.api_key.get_secret_value(),
-        timeout=settings.timeout_seconds,
-        max_retries=0,
-        base_url=settings.base_url,
-        organization=settings.organization,
-        project=settings.project,
-        http_client=http_client,
-    )
+    client = create_openai_client(settings, http_client=http_client)
     owns_client = http_client is None
     return OpenAIInferenceBackend(client, owns_client=owns_client)
