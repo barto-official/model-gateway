@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from enum import StrEnum
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
@@ -11,7 +12,7 @@ from model_gateway.domain.schema import Schema
 
 
 class RegistryProvider(StrEnum):
-    """Providers allowed in the static registry file for the current release."""
+    """Providers allowed in the registry file for the current release."""
 
     OPENAI = "openai"
 
@@ -38,14 +39,27 @@ class ModelCapabilities(Schema):
 
 
 class ModelLimits(Schema):
-    """Known upstream limits for validation and future parameter translation."""
+    """Known upstream limits for validation and future parameter translation.
+
+    ``context_window_tokens`` is the whole window (input plus output). Some models accept
+    less input than that; ``max_input_tokens`` records the input-only limit when it differs.
+    """
 
     context_window_tokens: int | None = Field(default=None, gt=0)
+    max_input_tokens: int | None = Field(default=None, gt=0)
     max_output_tokens: int | None = Field(default=None, gt=0)
 
 
+class ModelPricing(Schema):
+    """List prices in USD per one million tokens."""
+
+    input: float = Field(ge=0)
+    output: float = Field(ge=0)
+    cached_input: float | None = Field(default=None, ge=0)
+
+
 class RegistryModelEntry(Schema):
-    """One deployable model row in the static registry."""
+    """One deployable model row in the registry."""
 
     id: str = Field(min_length=1, description="Gateway registry identifier.")
     provider: RegistryProvider
@@ -55,21 +69,25 @@ class RegistryModelEntry(Schema):
     )
     display_name: str | None = None
     description: str | None = None
+    family: str | None = None
+    knowledge_cutoff: str | None = Field(default=None, description="YYYY-MM or YYYY-MM-DD.")
+    release_date: str | None = Field(default=None, description="YYYY-MM or YYYY-MM-DD.")
     capabilities: ModelCapabilities
     limits: ModelLimits = Field(default_factory=ModelLimits)
-    tags: list[str] = Field(default_factory=list)
-    deprecated: bool = False
-    replacement_id: str | None = Field(
-        default=None,
-        min_length=1,
-        description="Suggested registry id when this entry is deprecated.",
-    )
+    pricing: ModelPricing | None = None
 
 
 class ModelRegistryDocument(Schema):
-    """Validated contents of a registry YAML file."""
+    """Validated contents of a registry file.
 
-    schema_version: int = Field(default=1, ge=1)
+    Attributes:
+        schema_version: Format version; files written for another version are rejected.
+        refreshed_at: When the catalog was last rebuilt from its sources, if known.
+        models: Catalog rows, unique per ``(provider, id)``.
+    """
+
+    schema_version: Literal[2] = 2
+    refreshed_at: datetime | None = None
     models: list[RegistryModelEntry] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -110,6 +128,11 @@ class ModelRegistry:
     def schema_version(self) -> int:
         """Registry file schema version."""
         return self._document.schema_version
+
+    @property
+    def refreshed_at(self) -> datetime | None:
+        """When the catalog was last rebuilt from its sources, if known."""
+        return self._document.refreshed_at
 
     def entries(self) -> tuple[RegistryModelEntry, ...]:
         """Return all registry rows in file order."""

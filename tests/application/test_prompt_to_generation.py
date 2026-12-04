@@ -30,10 +30,10 @@ def test_built_prompt_becomes_request_instructions() -> None:
         )
     )
 
-    registry = load_model_registry(REPO_ROOT / "config" / "models.yaml")
+    registry = load_model_registry(REPO_ROOT / "tests" / "fixtures" / "models.json")
     call = TextGenerationCall(
         provider="openai",
-        model_id="gpt-4o-mini",
+        model_id="fixture-model",
         input=[InputMessage(role="user", content="Long text...")],
         instructions=built.text,
     )

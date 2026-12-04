@@ -29,11 +29,11 @@ class HttpSettings(BaseModel):
 
 
 class RegistrySettings(BaseModel):
-    """Static model registry file location."""
+    """Model registry file location."""
 
     model_config = ConfigDict(extra="forbid")
 
-    path: Path = Path("config/models.yaml")
+    path: Path = Path("config/models.json")
 
 
 class PromptsSettings(BaseModel):

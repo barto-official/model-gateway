@@ -12,6 +12,7 @@ from model_gateway.application.registry import (
     ALLOWED_REGISTRY_PROVIDERS,
     ModelCapabilities,
     ModelLimits,
+    ModelPricing,
     ModelRegistry,
     ModelRegistryDocument,
     RegistryModelEntry,
@@ -19,6 +20,7 @@ from model_gateway.application.registry import (
     RegistryValidationError,
     validate_registry_policy,
 )
+from model_gateway.application.registry_store import RegistryStore
 
 __all__ = [
     "ALLOWED_REGISTRY_PROVIDERS",
@@ -27,11 +29,13 @@ __all__ = [
     "InferenceBackendRegistry",
     "ModelCapabilities",
     "ModelLimits",
+    "ModelPricing",
     "ModelRegistry",
     "ModelRegistryDocument",
     "PreparedGeneration",
     "RegistryModelEntry",
     "RegistryProvider",
+    "RegistryStore",
     "RegistryValidationError",
     "TextGenerationCall",
     "prepare_text_generation",

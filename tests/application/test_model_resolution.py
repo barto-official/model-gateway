@@ -22,12 +22,12 @@ from model_gateway.domain.errors import InvalidRequestError
 from model_gateway.domain.generation import GenerationConfig, InputMessage
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REGISTRY = REPO_ROOT / "config" / "models.yaml"
+FIXTURE_REGISTRY = REPO_ROOT / "tests" / "fixtures" / "models.json"
 HELLO = [InputMessage(role="user", content="Hi")]
 
 
-def _default_registry() -> ModelRegistry:
-    return load_model_registry(DEFAULT_REGISTRY)
+def _fixture_registry() -> ModelRegistry:
+    return load_model_registry(FIXTURE_REGISTRY)
 
 
 def _single_entry_registry(entry: RegistryModelEntry) -> ModelRegistry:
@@ -67,13 +67,13 @@ def test_request_targets_upstream_model_and_keeps_call_fields() -> None:
     assert prepared.request.config.max_output_tokens == 100
 
 
-def test_default_registry_row_prepares() -> None:
-    """A row from the checked-in registry prepares without errors."""
-    call = TextGenerationCall(provider="openai", model_id="gpt-4o-mini", input=HELLO)
+def test_registry_file_row_prepares() -> None:
+    """A row loaded from a registry file prepares without errors."""
+    call = TextGenerationCall(provider="openai", model_id="fixture-model", input=HELLO)
 
-    prepared = prepare_text_generation(_default_registry(), call)
+    prepared = prepare_text_generation(_fixture_registry(), call)
 
-    assert prepared.request.model == "gpt-4o-mini"
+    assert prepared.request.model == "fixture-model"
 
 
 @pytest.mark.parametrize(
@@ -90,7 +90,7 @@ def test_default_registry_row_prepares() -> None:
         (
             TextGenerationCall(
                 provider="openai",
-                model_id="gpt-4o-mini",
+                model_id="fixture-model",
                 input=HELLO,
                 config=GenerationConfig(max_output_tokens=99_999),
             ),
@@ -98,21 +98,11 @@ def test_default_registry_row_prepares() -> None:
         ),
     ],
 )
-def test_invalid_calls_against_default_registry(call: TextGenerationCall, code: str) -> None:
+def test_invalid_calls_against_registry_file(call: TextGenerationCall, code: str) -> None:
     """Provider, lookup, and limit failures raise InvalidRequestError with a stable code."""
     with pytest.raises(InvalidRequestError) as caught:
-        prepare_text_generation(_default_registry(), call)
+        prepare_text_generation(_fixture_registry(), call)
     assert caught.value.code == code
-
-
-def test_deprecated_model_points_to_replacement() -> None:
-    """Deprecated rows are rejected and name their replacement."""
-    registry = _single_entry_registry(_entry("old", deprecated=True, replacement_id="new"))
-    call = TextGenerationCall(provider="openai", model_id="old", input=HELLO)
-
-    with pytest.raises(InvalidRequestError, match="'new'") as caught:
-        prepare_text_generation(registry, call)
-    assert caught.value.code == "model_deprecated"
 
 
 @pytest.mark.parametrize(

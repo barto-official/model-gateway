@@ -1,7 +1,8 @@
 """Configuration loading (environment variables and model registry)."""
 
 from model_gateway.adapters.outbound.config.loader import load_settings
-from model_gateway.adapters.outbound.config.registry_loader import (
+from model_gateway.adapters.outbound.config.registry_store import (
+    JsonRegistryStore,
     RegistryLoadError,
     load_model_registry,
 )
@@ -17,6 +18,7 @@ from model_gateway.adapters.outbound.config.settings import (
 __all__ = [
     "GatewaySettings",
     "HttpSettings",
+    "JsonRegistryStore",
     "LogLevel",
     "OpenAISettings",
     "PromptsSettings",

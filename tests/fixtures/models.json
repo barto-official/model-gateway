@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "refreshed_at": "2026-01-01T00:00:00Z",
+  "models": [
+    {
+      "id": "fixture-model",
+      "provider": "openai",
+      "upstream_model": "fixture-model",
+      "display_name": "Fixture model",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true
+      },
+      "limits": {
+        "context_window_tokens": 128000,
+        "max_output_tokens": 16384
+      },
+      "pricing": {
+        "input": 1.0,
+        "output": 4.0
+      }
+    }
+  ]
+}
