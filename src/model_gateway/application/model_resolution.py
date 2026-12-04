@@ -49,6 +49,27 @@ class PreparedGeneration:
     request: GenerationRequest
 
 
+def find_model(registry: ModelRegistry, provider: str, model_id: str) -> RegistryModelEntry:
+    """Return the registry row for ``(provider, model_id)``.
+
+    Args:
+        registry: Loaded model catalog.
+        provider: Provider slug (for example ``openai``).
+        model_id: Gateway registry id.
+
+    Returns:
+        The matching registry entry.
+
+    Raises:
+        InvalidRequestError: With code ``model_not_found`` when no row matches.
+    """
+    try:
+        return registry.get(provider, model_id)
+    except KeyError:
+        msg = f"No model registered for provider {provider!r} and id {model_id!r}."
+        raise InvalidRequestError(msg, code="model_not_found") from None
+
+
 def prepare_text_generation(
     registry: ModelRegistry,
     call: TextGenerationCall,
@@ -74,11 +95,7 @@ def prepare_text_generation(
         )
         raise InvalidRequestError(msg, code="provider_not_available")
 
-    try:
-        entry = registry.get(call.provider, call.model_id)
-    except KeyError:
-        msg = f"No model registered for provider {call.provider!r} and id {call.model_id!r}."
-        raise InvalidRequestError(msg, code="model_not_found") from None
+    entry = find_model(registry, call.provider, call.model_id)
 
     missing = _missing_capability(entry, call)
     if missing is not None:

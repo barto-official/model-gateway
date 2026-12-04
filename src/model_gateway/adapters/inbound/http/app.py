@@ -14,7 +14,7 @@ from model_gateway.adapters.inbound.http.problems import (
     pydantic_validation_error_handler,
     request_validation_error_handler,
 )
-from model_gateway.adapters.inbound.http.routes import generations
+from model_gateway.adapters.inbound.http.routes import generations, models
 from model_gateway.application.runtime import GatewayRuntime
 from model_gateway.domain.errors import GatewayError
 
@@ -31,7 +31,7 @@ def create_http_app(runtime: GatewayRuntime, *, environment: str) -> FastAPI:
     """Build the FastAPI application with routes and error handlers.
 
     Args:
-        runtime: Catalog, backends, and generation use case for this process.
+        runtime: Application objects shared by all requests in this process.
         environment: Configured environment name reported by the health route.
 
     Returns:
@@ -49,6 +49,7 @@ def create_http_app(runtime: GatewayRuntime, *, environment: str) -> FastAPI:
     app.add_exception_handler(RequestValidationError, request_validation_error_handler)
 
     app.include_router(generations.router)
+    app.include_router(models.router)
 
     @app.get("/")
     async def root() -> dict[str, str]:

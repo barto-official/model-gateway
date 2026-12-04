@@ -6,6 +6,7 @@ from model_gateway.application.generate_via_registry import GenerateViaRegistryU
 from model_gateway.application.model_resolution import (
     PreparedGeneration,
     TextGenerationCall,
+    find_model,
     prepare_text_generation,
 )
 from model_gateway.application.registry import (
@@ -42,6 +43,7 @@ __all__ = [
     "RegistryStore",
     "RegistryValidationError",
     "TextGenerationCall",
+    "find_model",
     "prepare_text_generation",
     "validate_registry_policy",
 ]
