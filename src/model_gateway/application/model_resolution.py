@@ -63,8 +63,8 @@ def prepare_text_generation(
         The resolved registry entry and a request using its ``upstream_model``.
 
     Raises:
-        InvalidRequestError: When the provider is not enabled, the model is unknown or
-            deprecated, the model lacks a required capability, or ``max_output_tokens``
+        InvalidRequestError: When the provider is not enabled, the model is unknown,
+            the model lacks a required capability, or ``max_output_tokens``
             exceeds the model limit.
     """
     if call.provider not in ALLOWED_REGISTRY_PROVIDERS:
@@ -79,12 +79,6 @@ def prepare_text_generation(
     except KeyError:
         msg = f"No model registered for provider {call.provider!r} and id {call.model_id!r}."
         raise InvalidRequestError(msg, code="model_not_found") from None
-
-    if entry.deprecated:
-        msg = f"Model {entry.id!r} is deprecated."
-        if entry.replacement_id:
-            msg = f"Model {entry.id!r} is deprecated; use id {entry.replacement_id!r} instead."
-        raise InvalidRequestError(msg, code="model_deprecated")
 
     missing = _missing_capability(entry, call)
     if missing is not None:

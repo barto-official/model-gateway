@@ -19,12 +19,13 @@ from model_gateway.application.registry import (
     RegistryModelEntry,
     RegistryProvider,
 )
+from model_gateway.application.registry_holder import RegistryHolder
 from model_gateway.bootstrap import build_inference_backend_registry
 from model_gateway.domain.errors import InvalidRequestError
 from model_gateway.domain.generation import InputMessage
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REGISTRY = REPO_ROOT / "config" / "models.yaml"
+FIXTURE_REGISTRY = REPO_ROOT / "tests" / "fixtures" / "models.json"
 HELLO = [InputMessage(role="user", content="Hi")]
 
 
@@ -32,16 +33,15 @@ def _use_case_with_fake(
     *,
     catalog: ModelRegistry | None = None,
 ) -> tuple[GenerateViaRegistryUseCase, FakeInferenceBackend]:
-    catalog = catalog if catalog is not None else load_model_registry(DEFAULT_REGISTRY)
+    catalog = catalog if catalog is not None else load_model_registry(FIXTURE_REGISTRY)
     fake = FakeInferenceBackend(name="openai")
     backends = InferenceBackendRegistry({RegistryProvider.OPENAI.value: fake})
-    return GenerateViaRegistryUseCase(catalog, backends), fake
+    return GenerateViaRegistryUseCase(RegistryHolder(catalog), backends), fake
 
 
 def test_execute_uses_upstream_model_from_catalog() -> None:
     """Changing the registry model id changes the upstream model on the backend request."""
     document = ModelRegistryDocument(
-        schema_version=1,
         models=[
             RegistryModelEntry(
                 id="small",
@@ -70,10 +70,10 @@ def test_execute_uses_upstream_model_from_catalog() -> None:
     assert response.model == "gpt-4o"
 
 
-def test_execute_with_checked_in_registry() -> None:
-    """The default YAML catalog runs end-to-end with a fake backend."""
+def test_execute_with_registry_file() -> None:
+    """A catalog loaded from a registry file runs end-to-end with a fake backend."""
     use_case, _fake = _use_case_with_fake()
-    call = TextGenerationCall(provider="openai", model_id="gpt-4o-mini", input=HELLO)
+    call = TextGenerationCall(provider="openai", model_id="fixture-model", input=HELLO)
 
     response = asyncio.run(use_case.execute(call))
 
@@ -95,10 +95,10 @@ def test_unknown_model_not_invoked() -> None:
 
 def test_missing_backend_configuration() -> None:
     """Calls fail when the provider has no wired backend."""
-    catalog = load_model_registry(DEFAULT_REGISTRY)
-    use_case = GenerateViaRegistryUseCase(catalog, InferenceBackendRegistry())
+    catalog = load_model_registry(FIXTURE_REGISTRY)
+    use_case = GenerateViaRegistryUseCase(RegistryHolder(catalog), InferenceBackendRegistry())
 
-    call = TextGenerationCall(provider="openai", model_id="gpt-4o-mini", input=HELLO)
+    call = TextGenerationCall(provider="openai", model_id="fixture-model", input=HELLO)
     with pytest.raises(InvalidRequestError, match="not configured") as caught:
         asyncio.run(use_case.execute(call))
     assert caught.value.code == "provider_not_configured"

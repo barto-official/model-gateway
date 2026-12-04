@@ -29,11 +29,19 @@ class HttpSettings(BaseModel):
 
 
 class RegistrySettings(BaseModel):
-    """Static model registry file location."""
+    """Model registry file location."""
 
     model_config = ConfigDict(extra="forbid")
 
-    path: Path = Path("config/models.yaml")
+    path: Path = Path("config/models.json")
+
+
+class PromptsSettings(BaseModel):
+    """Prompt component directory location."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    path: Path = Path("prompts")
 
 
 class OpenAISettings(BaseModel):
@@ -62,6 +70,7 @@ class GatewaySettings(BaseSettings):
     log_level: LogLevel = LogLevel.INFO
     http: HttpSettings = Field(default_factory=HttpSettings)
     registry: RegistrySettings = Field(default_factory=RegistrySettings)
+    prompts: PromptsSettings = Field(default_factory=PromptsSettings)
     openai: OpenAISettings = Field(default_factory=OpenAISettings)
 
     @field_validator("environment")

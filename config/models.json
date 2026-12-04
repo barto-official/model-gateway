@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "refreshed_at": "2026-12-04T10:21:38Z",
+  "models": [
+    {
+      "id": "gpt-5.4",
+      "provider": "openai",
+      "upstream_model": "gpt-5.4",
+      "display_name": "GPT-5.4",
+      "description": "Agent-ready GPT for coding and computer-use workflows at a lower cost",
+      "family": "gpt",
+      "knowledge_cutoff": "2025-08-31",
+      "release_date": "2026-03-05",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.5,
+        "output": 15.0,
+        "cached_input": 0.25
+      }
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "provider": "openai",
+      "upstream_model": "gpt-5.4-mini",
+      "display_name": "GPT-5.4 mini",
+      "description": "Strong small GPT for coding subagents, quick tool use, and high-volume work",
+      "family": "gpt-mini",
+      "knowledge_cutoff": "2025-08-31",
+      "release_date": "2026-03-17",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 400000,
+        "max_input_tokens": 272000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 0.75,
+        "output": 4.5,
+        "cached_input": 0.075
+      }
+    },
+    {
+      "id": "gpt-5.5",
+      "provider": "openai",
+      "upstream_model": "gpt-5.5",
+      "display_name": "GPT-5.5",
+      "description": "Default frontier GPT for coding, computer use, research, and knowledge work",
+      "family": "gpt",
+      "knowledge_cutoff": "2025-12-01",
+      "release_date": "2026-04-23",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 5.0,
+        "output": 30.0,
+        "cached_input": 0.5
+      }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "upstream_model": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "description": "An efficient reasoning model for everyday work, multistep agentic workflows, and coding.",
+      "family": "gpt-sol",
+      "knowledge_cutoff": "2026-06-01",
+      "release_date": "2026-11-17",
+      "capabilities": {
+        "text_generation": true,
+        "multi_turn_conversation": true,
+        "system_instructions": true,
+        "streaming": true,
+        "tool_calling": true,
+        "structured_json_output": true,
+        "vision": true,
+        "extended_reasoning": true,
+        "audio_input": false,
+        "audio_output": false,
+        "embeddings": false,
+        "batch_inference": true,
+        "realtime": false
+      },
+      "limits": {
+        "context_window_tokens": 1050000,
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000
+      },
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "cached_input": 0.1
+      }
+    }
+  ]
+}
